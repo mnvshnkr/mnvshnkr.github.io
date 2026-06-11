@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Protein Pal</title>
+  <meta name="description" content="High-protein meal ideas and photo-based macro tracking">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Protein Pal">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="header-title">Protein Pal</h1>
+    <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <main>
+    <!-- ============ PAGE 1: MEAL IDEAS ============ -->
+    <section id="page-meals" class="page active">
+      <div class="time-banner" id="time-banner"></div>
+
+      <div class="slot-picker" id="slot-picker">
+        <button data-slot="morning">Morning</button>
+        <button data-slot="midday">Midday</button>
+        <button data-slot="afternoon">Afternoon</button>
+        <button data-slot="evening">Evening</button>
+        <button data-slot="late">Late night</button>
+      </div>
+
+      <div id="meal-list" class="meal-list"></div>
+    </section>
+
+    <!-- ============ PAGE 2: SNAP & TRACK ============ -->
+    <section id="page-snap" class="page">
+      <div id="snap-start" class="snap-start">
+        <label class="camera-btn" for="photo-input">
+          <span class="camera-icon">📷</span>
+          <span>Snap your food</span>
+        </label>
+        <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+        <p class="hint">Take a photo and get calories + macros</p>
+      </div>
+
+      <div id="snap-preview" class="snap-preview" hidden>
+        <img id="preview-img" alt="Your food photo">
+        <input type="text" id="photo-note" placeholder="Optional: describe it (e.g. 2 eggs, oat milk latte)">
+        <div class="row">
+          <button id="analyze-btn" class="primary-btn">Analyze</button>
+          <button id="retake-btn" class="secondary-btn">Retake</button>
+        </div>
+      </div>
+
+      <div id="snap-loading" class="snap-loading" hidden>
+        <div class="spinner"></div>
+        <p id="loading-msg">Analyzing your food…</p>
+      </div>
+
+      <div id="snap-result" class="snap-result" hidden>
+        <h2 id="result-name"></h2>
+        <div class="macro-grid">
+          <div class="macro-card cal"><span class="macro-val" id="r-cal"></span><span class="macro-label">calories</span></div>
+          <div class="macro-card pro"><span class="macro-val" id="r-pro"></span><span class="macro-label">protein</span></div>
+          <div class="macro-card carb"><span class="macro-val" id="r-carb"></span><span class="macro-label">carbs</span></div>
+          <div class="macro-card fat"><span class="macro-val" id="r-fat"></span><span class="macro-label">fat</span></div>
+        </div>
+        <div id="result-items" class="result-items"></div>
+        <p id="result-notes" class="result-notes"></p>
+        <p id="result-confidence" class="result-confidence"></p>
+        <div class="row">
+          <button id="log-btn" class="primary-btn">Add to today</button>
+          <button id="new-photo-btn" class="secondary-btn">New photo</button>
+        </div>
+      </div>
+
+      <div id="snap-error" class="snap-error" hidden>
+        <p id="error-msg"></p>
+        <button id="error-retry-btn" class="secondary-btn">Try again</button>
+      </div>
+
+      <div class="today-log">
+        <h3>Today</h3>
+        <div class="today-totals" id="today-totals"></div>
+        <ul id="today-entries"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tab-bar">
+    <button id="tab-meals" class="tab active" data-page="page-meals">
+      <span class="tab-icon">🍗</span><span>Meal ideas</span>
+    </button>
+    <button id="tab-snap" class="tab" data-page="page-snap">
+      <span class="tab-icon">📸</span><span>Snap &amp; track</span>
+    </button>
+  </nav>
+
+  <!-- Settings sheet -->
+  <div id="settings-sheet" class="sheet" hidden>
+    <div class="sheet-content">
+      <h2>Settings</h2>
+      <label for="api-key-input">Anthropic API key</label>
+      <input type="password" id="api-key-input" placeholder="sk-ant-…" autocomplete="off">
+      <p class="hint">Used for photo analysis. Stored only on this device. Get one at console.anthropic.com.</p>
+      <div class="row">
+        <button id="save-key-btn" class="primary-btn">Save</button>
+        <button id="close-settings-btn" class="secondary-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
